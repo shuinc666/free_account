@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Free Account Collection Center</title>
+<style>
+    /* 通用重置 */
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    /* 页面背景与字体 */
+    body{
+        background:#f2f4f7;
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+        color:#333;
+        line-height:1.6;
+    }
+
+    /* 标题：水平居中，距顶部 0（无空行） */
+    .page-title{
+        text-align:center;
+        margin:0 auto 30px;
+        font-size:32px;
+        font-weight:700;
+    }
+
+    /* 副标题：段首对齐，底部只留一行空行 */
+    .subtitle{
+        text-align:left;
+        max-width:800px;
+        margin:0 auto 12px;
+        padding:0 20px;
+        font-size:16px;
+        color:#555;
+        line-height:1.6;
+    }
+    .subtitle strong{color:#111;}
+
+    /* 文字介绍：水平居中，最大宽度 */
+    .intro{
+        max-width:800px;
+        margin:0 auto 50px;
+        padding:0 20px;
+        font-size:16px;
+        color:#555;
+    }
+    .intro p{margin-bottom:12px;}
+    .intro strong{color:#111;}
+
+    /* 三个盒子容器：水平居中、自动换行、间距 */
+    .box-row{
+        display:flex;
+        justify-content:center;
+        gap:30px;
+        flex-wrap:wrap;
+        padding:0 20px 60px;
+    }
+
+    /* 单个盒子样式 */
+    .box{
+        width:220px;
+        height:220px;
+        background:#fff;
+        border-radius:12px;
+        box-shadow:0 4px 16px rgba(0,0,0,.08);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:18px;
+        color:#333;
+        transition:transform .25s;
+    }
+    .box:hover{transform:translateY(-4px);}
+</style>
+</head>
+
+<body>
+    <!-- 大标题 -->
+    <h1 class="page-title">Free Account Collection Center</h1>
+
+    <!-- 用处与优点连续显示，段首对齐，底部一行空行 -->
+    <p class="subtitle">
+        <strong>Applications：</strong>Social media marketing services, affiliate marketing and content automation, traffic arbitrage, PBN for SEO, lead generation, data collection and analysis, selling content as a service, niche community creation and management, selling expired accounts, like, follow and comment on other accounts.
+    </p>
+    <p class="subtitle">
+        <strong>Reasons for creating this website：</strong>Many friends often need many accounts when doing daily projects. If they buy them themselves, it will cost a lot of money! However, getting an account here is completely free!
+        I create these accounts need to pay for verification code services and purchase IP addresses, which costs money. I don't want to charge users, so I'd like you to help me complete this task. This way, you can get a lot of accounts for free. If you have more accounts, you can even sell them to make money!
+    </p>
+
+    <!-- 说明文字 -->
+    <div class="intro">
+        <strong>Benefits：</strong>Many account providers don't offer small-volume account sales, and even if they do, the prices are very high. This isn't a problem here. Even if you can't use all , you can save it or sell it yourself. If you run out, you can always withdraw more.
+        <p><strong>For every mission you complete, you can get 50 accounts for free!</strong></p>
+
+        <!-- 三个盒子（已移动到这里） -->
+        <div class="box-row">
+            <div class="box" style="flex-direction: column; padding: 20px;">
+                <img src="/free_account/7bd6f904-466f-4a56-ad1d-42b4b71a5e91.png"
+                     alt="Quora"
+                     style="width: 80%; height: auto; border-radius: 8px; margin-bottom: 12px;">
+                <button id="getBtn"
+                        style="padding:8px 18px;font-size:16px;border:none;border-radius:6px;
+                               background:#bc2c24;color:#fff;cursor:pointer;">
+                    去完成任务
+                </button>
+                <script>
+                document.getElementById('getBtn').addEventListener('click', async () => {
+                    try {
+                        const r = await fetch('/api/getAccounts');
+                        const d = await r.json();
+                        if (d.code === 0) {
+                            console.table(d.data);
+                            alert(`成功领取 ${d.data.length} 个账号！`);
+                        } else {
+                            alert('领取失败：' + d.msg);
+                        }
+                    } catch (e) {
+                        alert('网络错误：' + e.message);
+                    }
+                });
+                </script>
+            </div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+
+        <p><strong>Notes：</strong>After you get an account, do not use one IP or one browser to log in to multiple accounts. One IP and one browser should correspond to one account (it is recommended that you use a fingerprint browser).</p>
+        <p><strong>About the account：</strong>1. New account,2. Fully usable.</p>
+        <p><strong>If you need to contact me, please email:</strong>
+            <a href="mailto:2797446070@qq.com">2797446070@qq.com</a>
+        </p>
+            </div>
+</body>
+</html>
